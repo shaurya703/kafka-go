@@ -450,6 +450,10 @@ func splitHostPort(s string) (host string, port string) {
 	host, port, _ = net.SplitHostPort(s)
 	if len(host) == 0 && len(port) == 0 {
 		host = s
+		if len(s) > 1 && s[0] == '[' && s[len(s)-1] == ']' {
+			// A bracketed IPv6 literal without a port, e.g. "[::1]".
+			host = s[1 : len(s)-1]
+		}
 		port = "9092"
 	}
 	return

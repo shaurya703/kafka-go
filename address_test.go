@@ -24,6 +24,18 @@ func TestNetworkAddress(t *testing.T) {
 		},
 
 		{
+			addr:    TCP("[::1]"),
+			network: "tcp",
+			address: "[::1]:9092",
+		},
+
+		{
+			addr:    TCP("[::1]:9093"),
+			network: "tcp",
+			address: "[::1]:9093",
+		},
+
+		{
 			addr:    TCP("localhost"),
 			network: "tcp",
 			address: "localhost:9092",
